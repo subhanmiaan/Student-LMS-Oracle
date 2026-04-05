@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - FAHEEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Poppins', sans-serif; }
+        
+        :root {
+            --golden-orange: #F5A623;
+            --golden-light: #FFD93D;
+            --blue-accent: #4A90D9;
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #FFFEF7 0%, #FFF8E7 100%);
+            color: #333;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E7 100%);
+            border-right: 2px solid rgba(245, 166, 35, 0.2);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            margin: 4px 8px;
+        }
+        
+        .nav-item:hover {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(255, 217, 61, 0.1));
+            color: #F5A623;
+            transform: translateX(5px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+        }
+        
+        .nav-item.active:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Content cards */
+        .content-card {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardSlideUp 0.6s ease-out backwards;
+        }
+        
+        @keyframes cardSlideUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(245, 166, 35, 0.15);
+            border-color: rgba(245, 166, 35, 0.3);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 166, 35, 0.4);
+        }
+        
+        /* Table styling */
+        .data-table th {
+            color: #F5A623;
+            font-weight: 600;
+        }
+        
+        .data-table tr {
+            transition: all 0.2s ease;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(245, 166, 35, 0.05);
+        }
+        
+        /* Form inputs */
+        .form-input {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.15);
+            outline: none;
+        }
+        
+        /* Avatar */
+        .avatar {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            transition: all 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* Tab content animation */
+        .tab-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Course badge */
+        .course-badge {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+        }
+        
+        .credit-badge {
+            background: rgba(245, 166, 35, 0.1);
+            color: #F5A623;
+        }
+        
+        /* Footer */
+        .footer-text {
+            background: linear-gradient(90deg, #F5A623, #4A90D9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="sidebar w-64 fixed h-full flex flex-col z-20">
+        <div class="p-6 border-b border-orange-200">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-university text-xl text-white"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-gray-800">UoS SMS</h2>
+                    <p class="text-xs text-orange-500">Teacher Panel</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="flex-1 p-4 space-y-1">
+            <button onclick="showTab('courses')" id="tab-courses" class="nav-item active w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-book w-5"></i>My Courses
+            </button>
+            <button onclick="showTab('allocate')" id="tab-allocate" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-pen w-5"></i>Allocate Marks
+            </button>
+            <button onclick="showTab('marks')" id="tab-marks" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-clipboard-list w-5"></i>View Marks
+            </button>
+        </nav>
+        
+        <div class="p-4 border-t border-orange-200">
+            <div class="text-center mb-3">
+                <p class="text-xs footer-text font-medium">
+                    <i class="fas fa-code mr-1"></i>Made By Muhammad Subhan
+                </p>
+            </div>
+            <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition">
+                <i class="fas fa-sign-out-alt w-5"></i>Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 id="page-title" class="text-3xl font-bold text-gray-800">My Courses</h1>
+                <p class="text-gray-500 mt-1">Welcome back, <span id="user-name" class="text-orange-500 font-medium">Teacher</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="user-avatar" class="avatar w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-lg">
+                    T
+                </div>
+            </div>
+        </header>
+
+        <!-- My Courses Tab -->
+        <div id="content-courses" class="tab-content">
+            <div id="courses-grid" class="grid grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- Allocate Marks Tab -->
+        <div id="content-allocate" class="tab-content hidden">
+            <div class="content-card p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    <i class="fas fa-pen mr-2 text-orange-400"></i>Allocate Marks
+                </h3>
+                <form id="form-allocate" class="space-y-4 max-w-2xl">
+                    <div>
+                        <label class="block text-gray-600 text-sm font-medium mb-2">
+                            <i class="fas fa-book mr-1 text-orange-400"></i>Select Course
+                        </label>
+                        <select id="allocate-course" name="courseId" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                            <option value="">Select Course</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-sm font-medium mb-2">
+                            <i class="fas fa-user-graduate mr-1 text-orange-400"></i>Select Student
+                        </label>
+                        <select id="allocate-student" name="studentId" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-sm font-medium mb-2">
+                            <i class="fas fa-clipboard mr-1 text-orange-400"></i>Exam Type
+                        </label>
+                        <select name="examType" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                            <option value="quiz">Quiz</option>
+                            <option value="midterm">Midterm</option>
+                            <option value="final">Final</option>
+                            <option value="assignment">Assignment</option>
+                            <option value="project">Project</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-600 text-sm font-medium mb-2">
+                                <i class="fas fa-check-circle mr-1 text-orange-400"></i>Marks Obtained
+                            </label>
+                            <input type="number" name="marksObtained" min="0" max="100" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-sm font-medium mb-2">
+                                <i class="fas fa-calculator mr-1 text-orange-400"></i>Total Marks
+                            </label>
+                            <input type="number" name="totalMarks" value="100" min="1" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-sm font-medium mb-2">
+                            <i class="fas fa-comment mr-1 text-orange-400"></i>Remarks
+                        </label>
+                        <textarea name="remarks" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" rows="3" placeholder="Optional remarks..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-semibold">
+                        <i class="fas fa-save mr-2"></i>Allocate Marks
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Marks Tab -->
+        <div id="content-marks" class="tab-content hidden">
+            <div class="content-card p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    <i class="fas fa-clipboard-list mr-2 text-orange-400"></i>Marks Given
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Student</th>
+                                <th class="text-left py-3 px-4">Course</th>
+                                <th class="text-left py-3 px-4">Exam</th>
+                                <th class="text-left py-3 px-4">Marks</th>
+                                <th class="text-left py-3 px-4">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marks-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let currentUser = null;
+        let myCourses = [];
+        let allMarks = [];
+
+        // Check authentication
+        function checkAuth() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = JSON.parse(user);
+            if (currentUser.role !== 'teacher') {
+                window.location.href = currentUser.role + '.html';
+                return;
+            }
+            document.getElementById('user-name').textContent = currentUser.full_name;
+            document.getElementById('user-avatar').textContent = currentUser.full_name.charAt(0);
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            const titles = {
+                'courses': 'My Courses',
+                'allocate': 'Allocate Marks',
+                'marks': 'View Marks'
+            };
+            document.getElementById('page-title').textContent = titles[tabName];
+
+            if (tabName === 'courses') loadMyCourses();
+            if (tabName === 'allocate') loadAllocateData();
+            if (tabName === 'marks') loadMyMarks();
+        }
+
+        // Load my courses
+        async function loadMyCourses() {
+            try {
+                const response = await fetch(`${API_URL}/teacher-courses/teacher/${currentUser.id}`);
+                const data = await response.json();
+                if (data.success) {
+                    myCourses = data.courses;
+                    document.getElementById('courses-grid').innerHTML = data.courses.map((c, index) => `
+                        <div class="content-card p-6" style="animation-delay: ${index * 0.1}s;">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="course-badge px-3 py-1 rounded-full text-xs font-semibold">${c.COURSE_CODE}</span>
+                                <span class="credit-badge px-3 py-1 rounded-full text-xs font-semibold">${c.CREDITS} Credits</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">${c.COURSE_NAME}</h3>
+                            <p class="text-gray-500 text-sm mb-4">${c.DESCRIPTION || 'No description'}</p>
+                            <button onclick="quickAllocate(${c.COURSE_ID})" class="btn-primary w-full py-3 rounded-xl text-white font-medium">
+                                <i class="fas fa-pen mr-2"></i>Allocate Marks
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+
+        // Load allocate form data
+        async function loadAllocateData() {
+            // Load courses
+            const coursesResponse = await fetch(`${API_URL}/teacher-courses/teacher/${currentUser.id}`);
+            const coursesData = await coursesResponse.json();
+            if (coursesData.success) {
+                myCourses = coursesData.courses;
+                document.getElementById('allocate-course').innerHTML = '<option value="">Select Course</option>' +
+                    coursesData.courses.map(c => `<option value="${c.COURSE_ID}">${c.COURSE_CODE} - ${c.COURSE_NAME}</option>`).join('');
+            }
+
+            // Load students when course changes
+            document.getElementById('allocate-course').addEventListener('change', async (e) => {
+                const courseId = e.target.value;
+                if (!courseId) return;
+                
+                try {
+                    const response = await fetch(`${API_URL}/enrollments/course/${courseId}`);
+                    const data = await response.json();
+                    if (data.success) {
+                        document.getElementById('allocate-student').innerHTML = '<option value="">Select Student</option>' +
+                            data.students.map(s => `<option value="${s.STUDENT_ID}">${s.FULL_NAME}</option>`).join('');
+                    }
+                } catch (error) {
+                    console.error('Error loading students:', error);
+                }
+            });
+        }
+
+        // Quick allocate from course card
+        function quickAllocate(courseId) {
+            showTab('allocate');
+            document.getElementById('allocate-course').value = courseId;
+            document.getElementById('allocate-course').dispatchEvent(new Event('change'));
+        }
+
+        // Load my marks
+        async function loadMyMarks() {
+            try {
+                const response = await fetch(`${API_URL}/marks`);
+                const data = await response.json();
+                if (data.success) {
+                    // Filter marks given by current teacher
+                    const myMarks = data.marks.filter(m => m.TEACHER_ID === currentUser.id);
+                    document.getElementById('marks-table').innerHTML = myMarks.map(m => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 text-gray-700">${m.STUDENT_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${m.COURSE_CODE}</td>
+                            <td class="py-3 px-4 text-gray-700 capitalize">${m.EXAM_TYPE}</td>
+                            <td class="py-3 px-4 font-semibold text-orange-600">${m.MARKS_OBTAINED}/${m.TOTAL_MARKS}</td>
+                            <td class="py-3 px-4 text-gray-500">${m.REMARKS || '-'}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading marks:', error);
+            }
+        }
+
+        // Allocate marks form
+        document.getElementById('form-allocate').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/marks`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        studentId: parseInt(formData.get('studentId')),
+                        courseId: parseInt(formData.get('courseId')),
+                        teacherId: currentUser.id,
+                        marksObtained: parseInt(formData.get('marksObtained')),
+                        totalMarks: parseInt(formData.get('totalMarks')),
+                        examType: formData.get('examType'),
+                        remarks: formData.get('remarks')
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert(data.message);
+                    e.target.reset();
+                    loadMyMarks();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('Error allocating marks');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        checkAuth();
+        loadMyCourses();
+    </script>
+</body>
+</html>

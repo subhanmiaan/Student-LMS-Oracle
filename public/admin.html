@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FAHEEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Poppins', sans-serif; }
+        
+        :root {
+            --golden-orange: #F5A623;
+            --golden-light: #FFD93D;
+            --blue-accent: #4A90D9;
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #FFFEF7 0%, #FFF8E7 100%);
+            color: #333;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E7 100%);
+            border-right: 2px solid rgba(245, 166, 35, 0.2);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            margin: 4px 8px;
+        }
+        
+        .nav-item:hover {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(255, 217, 61, 0.1));
+            color: #F5A623;
+            transform: translateX(5px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+        }
+        
+        .nav-item.active:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Stat cards */
+        .stat-card {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.15);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardSlideUp 0.6s ease-out backwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes cardSlideUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(245, 166, 35, 0.2);
+            border-color: rgba(245, 166, 35, 0.4);
+        }
+        
+        .stat-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover .stat-icon {
+            transform: scale(1.15) rotate(10deg);
+        }
+        
+        /* Content cards */
+        .content-card {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 166, 35, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Table styling */
+        .data-table th {
+            color: #F5A623;
+            font-weight: 600;
+        }
+        
+        .data-table tr {
+            transition: all 0.2s ease;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(245, 166, 35, 0.05);
+        }
+        
+        /* Modal */
+        .modal {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.2);
+            animation: modalPop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes modalPop {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.9) translateY(20px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+            }
+        }
+        
+        /* Form inputs */
+        .form-input {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.15);
+            outline: none;
+        }
+        
+        /* Avatar */
+        .avatar {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            transition: all 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* Tab content animation */
+        .tab-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Status badges */
+        .badge-admin {
+            background: linear-gradient(135deg, #4A90D9, #6BB6FF);
+        }
+        
+        .badge-teacher {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+        }
+        
+        .badge-student {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+        
+        /* Footer */
+        .footer-text {
+            background: linear-gradient(90deg, #F5A623, #4A90D9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="sidebar w-64 fixed h-full flex flex-col z-20">
+        <div class="p-6 border-b border-orange-200">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-FAHEEM text-xl text-white"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-gray-800">UoS SMS</h2>
+                    <p class="text-xs text-orange-500">Admin Panel</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="flex-1 p-4 space-y-1">
+            <button onclick="showTab('dashboard')" id="tab-dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-chart-pie w-5"></i>Dashboard
+            </button>
+            <button onclick="showTab('users')" id="tab-users" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-users w-5"></i>Users
+            </button>
+            <button onclick="showTab('courses')" id="tab-courses" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-book w-5"></i>Courses
+            </button>
+            <button onclick="showTab('assignments')" id="tab-assignments" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-chalkboard-teacher w-5"></i>Assignments
+            </button>
+            <button onclick="showTab('enrollments')" id="tab-enrollments" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-user-plus w-5"></i>Enrollments
+            </button>
+            <button onclick="showTab('marks')" id="tab-marks" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-clipboard-list w-5"></i>All Marks
+            </button>
+        </nav>
+        
+        <div class="p-4 border-t border-orange-200">
+            <div class="text-center mb-3">
+                <p class="text-xs footer-text font-medium">
+                    <i class="fas fa-code mr-1"></i>Made By Muhammad Subhan
+                </p>
+            </div>
+            <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition">
+                <i class="fas fa-sign-out-alt w-5"></i>Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 id="page-title" class="text-3xl font-bold text-gray-800">Dashboard</h1>
+                <p class="text-gray-500 mt-1">Welcome back, <span id="user-name" class="text-orange-500 font-medium">Administrator</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="avatar w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-lg">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <div id="content-dashboard" class="tab-content">
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="stat-card p-6">
+                    <div class="stat-icon w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-2xl text-white"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">Total Users</p>
+                    <p id="stat-total-users" class="text-3xl font-bold text-gray-800 mt-1">-</p>
+                </div>
+                <div class="stat-card p-6">
+                    <div class="stat-icon w-14 h-14 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center mb-4">
+                        <i class="fas fa-user-graduate text-2xl text-white"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">Students</p>
+                    <p id="stat-students" class="text-3xl font-bold text-gray-800 mt-1">-</p>
+                </div>
+                <div class="stat-card p-6">
+                    <div class="stat-icon w-14 h-14 rounded-xl bg-gradient-to-br from-orange-400 to-yellow-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-chalkboard-teacher text-2xl text-white"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">Teachers</p>
+                    <p id="stat-teachers" class="text-3xl font-bold text-gray-800 mt-1">-</p>
+                </div>
+                <div class="stat-card p-6">
+                    <div class="stat-icon w-14 h-14 rounded-xl bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-book text-2xl text-white"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">Courses</p>
+                    <p id="stat-courses" class="text-3xl font-bold text-gray-800 mt-1">-</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="content-card p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-clock mr-2 text-orange-400"></i>Recent Users
+                    </h3>
+                    <div id="recent-users" class="space-y-3"></div>
+                </div>
+                <div class="content-card p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-server mr-2 text-orange-400"></i>System Status
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-green-50">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Database Connected</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-green-50">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Password Encryption Active</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-green-50">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Login Protection Enabled</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-green-50">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">All Systems Operational</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="content-users" class="tab-content hidden">
+            <div class="content-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">
+                        <i class="fas fa-users mr-2 text-orange-400"></i>All Users
+                    </h3>
+                    <button onclick="openModal('add-user')" class="btn-primary px-4 py-2 rounded-lg text-white font-medium">
+                        <i class="fas fa-plus mr-2"></i>Add User
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">ID</th>
+                                <th class="text-left py-3 px-4">Username</th>
+                                <th class="text-left py-3 px-4">Full Name</th>
+                                <th class="text-left py-3 px-4">Role</th>
+                                <th class="text-left py-3 px-4">Email</th>
+                                <th class="text-left py-3 px-4">Status</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Tab -->
+        <div id="content-courses" class="tab-content hidden">
+            <div class="content-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">
+                        <i class="fas fa-book mr-2 text-orange-400"></i>All Courses
+                    </h3>
+                    <button onclick="openModal('add-course')" class="btn-primary px-4 py-2 rounded-lg text-white font-medium">
+                        <i class="fas fa-plus mr-2"></i>Add Course
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Code</th>
+                                <th class="text-left py-3 px-4">Name</th>
+                                <th class="text-left py-3 px-4">Credits</th>
+                                <th class="text-left py-3 px-4">Created By</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courses-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments Tab -->
+        <div id="content-assignments" class="tab-content hidden">
+            <div class="content-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">
+                        <i class="fas fa-chalkboard-teacher mr-2 text-orange-400"></i>Teacher-Course Assignments
+                    </h3>
+                    <button onclick="openModal('add-assignment')" class="btn-primary px-4 py-2 rounded-lg text-white font-medium">
+                        <i class="fas fa-plus mr-2"></i>Assign Course
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Teacher</th>
+                                <th class="text-left py-3 px-4">Course</th>
+                                <th class="text-left py-3 px-4">Status</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignments-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollments Tab -->
+        <div id="content-enrollments" class="tab-content hidden">
+            <div class="content-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">
+                        <i class="fas fa-user-plus mr-2 text-orange-400"></i>Student Enrollments
+                    </h3>
+                    <button onclick="openModal('add-enrollment')" class="btn-primary px-4 py-2 rounded-lg text-white font-medium">
+                        <i class="fas fa-plus mr-2"></i>Enroll Student
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Student</th>
+                                <th class="text-left py-3 px-4">Course</th>
+                                <th class="text-left py-3 px-4">Status</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enrollments-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marks Tab -->
+        <div id="content-marks" class="tab-content hidden">
+            <div class="content-card p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    <i class="fas fa-clipboard-list mr-2 text-orange-400"></i>All Marks
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Student</th>
+                                <th class="text-left py-3 px-4">Course</th>
+                                <th class="text-left py-3 px-4">Teacher</th>
+                                <th class="text-left py-3 px-4">Exam</th>
+                                <th class="text-left py-3 px-4">Marks</th>
+                                <th class="text-left py-3 px-4">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marks-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal fixed inset-0 hidden z-50 flex items-center justify-center">
+        <!-- Add User Modal -->
+        <div id="modal-add-user" class="modal-content hidden rounded-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-user-plus mr-2 text-orange-400"></i>Add New User
+            </h3>
+            <form id="form-add-user" class="space-y-4">
+                <input type="text" name="username" placeholder="Username" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <input type="password" name="password" placeholder="Password" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <input type="text" name="fullName" placeholder="Full Name" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <input type="email" name="email" placeholder="Email" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <select name="role" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl btn-primary text-white font-medium">Add User</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Course Modal -->
+        <div id="modal-add-course" class="modal-content hidden rounded-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-book-medical mr-2 text-orange-400"></i>Add New Course
+            </h3>
+            <form id="form-add-course" class="space-y-4">
+                <input type="text" name="courseCode" placeholder="Course Code (e.g., CS101)" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <input type="text" name="courseName" placeholder="Course Name" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+                <textarea name="description" placeholder="Description" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" rows="3"></textarea>
+                <input type="number" name="credits" placeholder="Credits" value="3" min="1" max="6" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl btn-primary text-white font-medium">Add Course</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Assignment Modal -->
+        <div id="modal-add-assignment" class="modal-content hidden rounded-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-user-tie mr-2 text-orange-400"></i>Assign Course to Teacher
+            </h3>
+            <form id="form-add-assignment" class="space-y-4">
+                <select name="teacherId" id="select-teacher" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                    <option value="">Select Teacher</option>
+                </select>
+                <select name="courseId" id="select-course" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                    <option value="">Select Course</option>
+                </select>
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl btn-primary text-white font-medium">Assign</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Enrollment Modal -->
+        <div id="modal-add-enrollment" class="modal-content hidden rounded-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-user-graduate mr-2 text-orange-400"></i>Enroll Student
+            </h3>
+            <form id="form-add-enrollment" class="space-y-4">
+                <select name="studentId" id="select-student" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                    <option value="">Select Student</option>
+                </select>
+                <select name="courseId" id="select-course-enroll" class="form-input w-full px-4 py-3 rounded-xl text-gray-700">
+                    <option value="">Select Course</option>
+                </select>
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl btn-primary text-white font-medium">Enroll</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let currentUser = null;
+
+        // Check authentication
+        function checkAuth() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = JSON.parse(user);
+            if (currentUser.role !== 'admin') {
+                window.location.href = currentUser.role + '.html';
+                return;
+            }
+            document.getElementById('user-name').textContent = currentUser.full_name;
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            const titles = {
+                'dashboard': 'Dashboard',
+                'users': 'User Management',
+                'courses': 'Course Management',
+                'assignments': 'Teacher Assignments',
+                'enrollments': 'Student Enrollments',
+                'marks': 'All Marks'
+            };
+            document.getElementById('page-title').textContent = titles[tabName];
+
+            // Load data for tab
+            if (tabName === 'dashboard') loadDashboard();
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'courses') loadCourses();
+            if (tabName === 'assignments') loadAssignments();
+            if (tabName === 'enrollments') loadEnrollments();
+            if (tabName === 'marks') loadMarks();
+        }
+
+        // Load dashboard stats
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/stats`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('stat-total-users').textContent = data.stats.users.TOTAL;
+                    document.getElementById('stat-students').textContent = data.stats.users.STUDENTS || 0;
+                    document.getElementById('stat-teachers').textContent = data.stats.users.TEACHERS || 0;
+                    document.getElementById('stat-courses').textContent = data.stats.courses;
+                }
+
+                // Load recent users
+                const usersResponse = await fetch(`${API_URL}/users`);
+                const usersData = await usersResponse.json();
+                if (usersData.success) {
+                    const recentUsers = usersData.users.slice(0, 5);
+                    document.getElementById('recent-users').innerHTML = recentUsers.map(u => `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-orange-50 hover:bg-orange-100 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-yellow-400 flex items-center justify-center text-sm font-bold text-white">
+                                    ${u.FULL_NAME.charAt(0)}
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">${u.FULL_NAME}</p>
+                                    <p class="text-sm text-gray-500">${u.ROLE}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs ${u.IS_LOCKED ? 'text-red-500' : 'text-green-500'} font-medium">
+                                ${u.IS_LOCKED ? 'Locked' : 'Active'}
+                            </span>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Load users
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_URL}/users`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('users-table').innerHTML = data.users.map(u => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 text-gray-700">${u.ID}</td>
+                            <td class="py-3 px-4 text-gray-700">${u.USERNAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${u.FULL_NAME}</td>
+                            <td class="py-3 px-4">
+                                <span class="px-3 py-1 rounded-full text-xs text-white font-medium ${u.ROLE === 'admin' ? 'badge-admin' : u.ROLE === 'teacher' ? 'badge-teacher' : 'badge-student'}">${u.ROLE}</span>
+                            </td>
+                            <td class="py-3 px-4 text-gray-700">${u.EMAIL}</td>
+                            <td class="py-3 px-4">
+                                <span class="${u.IS_LOCKED ? 'text-red-500' : 'text-green-500'} font-medium">
+                                    ${u.IS_LOCKED ? 'Locked' : 'Active'}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                ${u.IS_LOCKED ? `<button onclick="unlockUser(${u.ID})" class="text-green-500 hover:text-green-600 mr-3 transition"><i class="fas fa-unlock"></i></button>` : ''}
+                                <button onclick="deleteUser(${u.ID})" class="text-red-500 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        // Load courses
+        async function loadCourses() {
+            try {
+                const response = await fetch(`${API_URL}/courses`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('courses-table').innerHTML = data.courses.map(c => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 font-medium text-orange-600">${c.COURSE_CODE}</td>
+                            <td class="py-3 px-4 text-gray-700">${c.COURSE_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${c.CREDITS}</td>
+                            <td class="py-3 px-4 text-gray-700">${c.CREATED_BY_NAME || 'Admin'}</td>
+                            <td class="py-3 px-4">
+                                <button onclick="deleteCourse(${c.ID})" class="text-red-500 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+
+        // Load assignments
+        async function loadAssignments() {
+            try {
+                const response = await fetch(`${API_URL}/teacher-courses`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('assignments-table').innerHTML = data.teacherCourses.map(a => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 text-gray-700">${a.TEACHER_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${a.COURSE_CODE} - ${a.COURSE_NAME}</td>
+                            <td class="py-3 px-4"><span class="text-green-500 font-medium">${a.STATUS}</span></td>
+                            <td class="py-3 px-4">
+                                <button onclick="deleteAssignment(${a.ID})" class="text-red-500 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Populate teacher select
+                const usersResponse = await fetch(`${API_URL}/users/role/teacher`);
+                const usersData = await usersResponse.json();
+                if (usersData.success) {
+                    document.getElementById('select-teacher').innerHTML = '<option value="">Select Teacher</option>' +
+                        usersData.users.map(t => `<option value="${t.ID}">${t.FULL_NAME}</option>`).join('');
+                }
+
+                // Populate course select
+                const coursesResponse = await fetch(`${API_URL}/courses`);
+                const coursesData = await coursesResponse.json();
+                if (coursesData.success) {
+                    const options = coursesData.courses.map(c => `<option value="${c.ID}">${c.COURSE_CODE} - ${c.COURSE_NAME}</option>`).join('');
+                    document.getElementById('select-course').innerHTML = '<option value="">Select Course</option>' + options;
+                    document.getElementById('select-course-enroll').innerHTML = '<option value="">Select Course</option>' + options;
+                }
+            } catch (error) {
+                console.error('Error loading assignments:', error);
+            }
+        }
+
+        // Load enrollments
+        async function loadEnrollments() {
+            try {
+                const response = await fetch(`${API_URL}/enrollments`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('enrollments-table').innerHTML = data.enrollments.map(e => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 text-gray-700">${e.STUDENT_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${e.COURSE_CODE} - ${e.COURSE_NAME}</td>
+                            <td class="py-3 px-4"><span class="text-green-500 font-medium">${e.STATUS}</span></td>
+                            <td class="py-3 px-4">
+                                <button onclick="deleteEnrollment(${e.ID})" class="text-red-500 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Populate student select
+                const usersResponse = await fetch(`${API_URL}/users/role/student`);
+                const usersData = await usersResponse.json();
+                if (usersData.success) {
+                    document.getElementById('select-student').innerHTML = '<option value="">Select Student</option>' +
+                        usersData.users.map(s => `<option value="${s.ID}">${s.FULL_NAME}</option>`).join('');
+                }
+            } catch (error) {
+                console.error('Error loading enrollments:', error);
+            }
+        }
+
+        // Load marks
+        async function loadMarks() {
+            try {
+                const response = await fetch(`${API_URL}/marks`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('marks-table').innerHTML = data.marks.map(m => `
+                        <tr class="border-b border-orange-50">
+                            <td class="py-3 px-4 text-gray-700">${m.STUDENT_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${m.COURSE_CODE}</td>
+                            <td class="py-3 px-4 text-gray-700">${m.TEACHER_NAME}</td>
+                            <td class="py-3 px-4 text-gray-700">${m.EXAM_TYPE}</td>
+                            <td class="py-3 px-4 font-semibold text-orange-600">${m.MARKS_OBTAINED}/${m.TOTAL_MARKS}</td>
+                            <td class="py-3 px-4 text-gray-500">${m.REMARKS || '-'}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading marks:', error);
+            }
+        }
+
+        // Modal functions
+        function openModal(type) {
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            document.querySelectorAll('.modal-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('modal-' + type).classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.querySelectorAll('.modal-content').forEach(el => el.classList.add('hidden'));
+        }
+
+        // Form submissions
+        document.getElementById('form-add-user').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const response = await fetch(`${API_URL}/users`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: formData.get('username'),
+                        password: formData.get('password'),
+                        role: formData.get('role'),
+                        fullName: formData.get('fullName'),
+                        email: formData.get('email')
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    closeModal();
+                    loadUsers();
+                    e.target.reset();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('Error adding user');
+            }
+        });
+
+        document.getElementById('form-add-course').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const response = await fetch(`${API_URL}/courses`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        courseCode: formData.get('courseCode'),
+                        courseName: formData.get('courseName'),
+                        description: formData.get('description'),
+                        credits: parseInt(formData.get('credits')),
+                        createdBy: currentUser.id
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    closeModal();
+                    loadCourses();
+                    e.target.reset();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('Error adding course');
+            }
+        });
+
+        document.getElementById('form-add-assignment').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const response = await fetch(`${API_URL}/teacher-courses`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        teacherId: parseInt(formData.get('teacherId')),
+                        courseId: parseInt(formData.get('courseId')),
+                        assignedBy: currentUser.id
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    closeModal();
+                    loadAssignments();
+                    e.target.reset();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('Error assigning course');
+            }
+        });
+
+        document.getElementById('form-add-enrollment').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const response = await fetch(`${API_URL}/enrollments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        studentId: parseInt(formData.get('studentId')),
+                        courseId: parseInt(formData.get('courseId'))
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    closeModal();
+                    loadEnrollments();
+                    e.target.reset();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('Error enrolling student');
+            }
+        });
+
+        // Delete functions
+        async function deleteUser(id) {
+            if (!confirm('Are you sure you want to delete this user?')) return;
+            try {
+                const response = await fetch(`${API_URL}/users/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                if (data.success) loadUsers();
+            } catch (error) {
+                alert('Error deleting user');
+            }
+        }
+
+        async function deleteCourse(id) {
+            if (!confirm('Are you sure you want to delete this course?')) return;
+            try {
+                const response = await fetch(`${API_URL}/courses/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                if (data.success) loadCourses();
+            } catch (error) {
+                alert('Error deleting course');
+            }
+        }
+
+        async function deleteAssignment(id) {
+            if (!confirm('Are you sure you want to remove this assignment?')) return;
+            try {
+                const response = await fetch(`${API_URL}/teacher-courses/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                if (data.success) loadAssignments();
+            } catch (error) {
+                alert('Error removing assignment');
+            }
+        }
+
+        async function deleteEnrollment(id) {
+            if (!confirm('Are you sure you want to remove this enrollment?')) return;
+            try {
+                const response = await fetch(`${API_URL}/enrollments/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                if (data.success) loadEnrollments();
+            } catch (error) {
+                alert('Error removing enrollment');
+            }
+        }
+
+        async function unlockUser(id) {
+            try {
+                const response = await fetch(`${API_URL}/users/${id}/unlock`, { method: 'POST' });
+                const data = await response.json();
+                if (data.success) loadUsers();
+            } catch (error) {
+                alert('Error unlocking user');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        checkAuth();
+        loadDashboard();
+    </script>
+</body>
+</html>

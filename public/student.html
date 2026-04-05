@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - FAHEEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Poppins', sans-serif; }
+        
+        :root {
+            --golden-orange: #F5A623;
+            --golden-light: #FFD93D;
+            --blue-accent: #4A90D9;
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #FFFEF7 0%, #FFF8E7 100%);
+            color: #333;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E7 100%);
+            border-right: 2px solid rgba(245, 166, 35, 0.2);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            margin: 4px 8px;
+        }
+        
+        .nav-item:hover {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(255, 217, 61, 0.1));
+            color: #F5A623;
+            transform: translateX(5px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+        }
+        
+        .nav-item.active:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Content cards */
+        .content-card {
+            background: white;
+            border: 2px solid rgba(245, 166, 35, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardSlideUp 0.6s ease-out backwards;
+        }
+        
+        @keyframes cardSlideUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(245, 166, 35, 0.15);
+            border-color: rgba(245, 166, 35, 0.3);
+        }
+        
+        /* Grade badges */
+        .grade-a { 
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+        .grade-b { 
+            background: linear-gradient(135deg, #4A90D9, #6BB6FF);
+            color: white;
+        }
+        .grade-c { 
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+        }
+        .grade-f { 
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+        }
+        
+        /* Average card */
+        .average-card {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(74, 144, 217, 0.1));
+            border: 2px solid rgba(245, 166, 35, 0.2);
+            border-radius: 24px;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(245, 166, 35, 0.4);
+            }
+        }
+        
+        /* Table styling */
+        .data-table th {
+            color: #F5A623;
+            font-weight: 600;
+        }
+        
+        .data-table tr {
+            transition: all 0.2s ease;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(245, 166, 35, 0.05);
+        }
+        
+        /* Avatar */
+        .avatar {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            transition: all 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* Tab content animation */
+        .tab-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Footer */
+        .footer-text {
+            background: linear-gradient(90deg, #F5A623, #4A90D9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            border-radius: 4px;
+        }
+        
+        /* Course code badge */
+        .course-badge {
+            background: linear-gradient(135deg, #F5A623, #FFD93D);
+            color: white;
+        }
+        
+        /* Credit badge */
+        .credit-badge {
+            background: rgba(245, 166, 35, 0.1);
+            color: #F5A623;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="sidebar w-64 fixed h-full flex flex-col z-20">
+        <div class="p-6 border-b border-orange-200">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-university text-xl text-white"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-gray-800">UoS SMS</h2>
+                    <p class="text-xs text-orange-500">Student Panel</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="flex-1 p-4 space-y-1">
+            <button onclick="showTab('courses')" id="tab-courses" class="nav-item active w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-book w-5"></i>My Courses
+            </button>
+            <button onclick="showTab('marks')" id="tab-marks" class="nav-item w-full flex items-center gap-3 px-4 py-3 text-gray-700">
+                <i class="fas fa-clipboard-list w-5"></i>My Marks
+            </button>
+        </nav>
+        
+        <div class="p-4 border-t border-orange-200">
+            <div class="text-center mb-3">
+                <p class="text-xs footer-text font-medium">
+                    <i class="fas fa-code mr-1"></i>Made By Muhammad Subhan
+                </p>
+            </div>
+            <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition">
+                <i class="fas fa-sign-out-alt w-5"></i>Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 id="page-title" class="text-3xl font-bold text-gray-800">My Courses</h1>
+                <p class="text-gray-500 mt-1">Welcome back, <span id="user-name" class="text-orange-500 font-medium">Student</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="user-avatar" class="avatar w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-lg">
+                    S
+                </div>
+            </div>
+        </header>
+
+        <!-- My Courses Tab -->
+        <div id="content-courses" class="tab-content">
+            <div id="courses-grid" class="grid grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- My Marks Tab -->
+        <div id="content-marks" class="tab-content hidden">
+            <!-- Grade Summary Card -->
+            <div class="average-card p-8 mb-6 text-center">
+                <p class="text-gray-600 mb-2 font-medium">
+                    <i class="fas fa-star mr-2 text-orange-400"></i>Overall Average
+                </p>
+                <p id="overall-average" class="text-6xl font-bold bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent">-</p>
+                <p id="overall-grade" class="text-xl mt-2 text-gray-600 font-medium">-</p>
+            </div>
+
+            <div class="content-card p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                    <i class="fas fa-clipboard-list mr-2 text-orange-400"></i>My Marks
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="border-b-2 border-orange-100">
+                                <th class="text-left py-3 px-4">Course</th>
+                                <th class="text-left py-3 px-4">Exam Type</th>
+                                <th class="text-left py-3 px-4">Marks</th>
+                                <th class="text-left py-3 px-4">Grade</th>
+                                <th class="text-left py-3 px-4">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marks-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let currentUser = null;
+
+        // Check authentication
+        function checkAuth() {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = JSON.parse(user);
+            if (currentUser.role !== 'student') {
+                window.location.href = currentUser.role + '.html';
+                return;
+            }
+            document.getElementById('user-name').textContent = currentUser.full_name;
+            document.getElementById('user-avatar').textContent = currentUser.full_name.charAt(0);
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            const titles = {
+                'courses': 'My Courses',
+                'marks': 'My Marks'
+            };
+            document.getElementById('page-title').textContent = titles[tabName];
+
+            if (tabName === 'courses') loadMyCourses();
+            if (tabName === 'marks') loadMyMarks();
+        }
+
+        // Load my courses
+        async function loadMyCourses() {
+            try {
+                const response = await fetch(`${API_URL}/enrollments/student/${currentUser.id}`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('courses-grid').innerHTML = data.courses.map((c, index) => `
+                        <div class="content-card p-6" style="animation-delay: ${index * 0.1}s;">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="course-badge px-3 py-1 rounded-full text-xs font-semibold">${c.COURSE_CODE}</span>
+                                <span class="credit-badge px-3 py-1 rounded-full text-xs font-semibold">${c.CREDITS} Credits</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">${c.COURSE_NAME}</h3>
+                            <p class="text-gray-500 text-sm mb-4">${c.DESCRIPTION || 'No description'}</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-calendar text-orange-400"></i>
+                                <span>Enrolled: ${new Date(c.ENROLLMENT_DATE).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+
+        // Calculate grade
+        function calculateGrade(marksObtained, totalMarks) {
+            const percentage = (marksObtained / totalMarks) * 100;
+            if (percentage >= 90) return 'A+';
+            if (percentage >= 85) return 'A';
+            if (percentage >= 80) return 'A-';
+            if (percentage >= 75) return 'B+';
+            if (percentage >= 70) return 'B';
+            if (percentage >= 65) return 'B-';
+            if (percentage >= 60) return 'C+';
+            if (percentage >= 55) return 'C';
+            if (percentage >= 50) return 'C-';
+            return 'F';
+        }
+
+        function getGradeClass(grade) {
+            if (grade.startsWith('A')) return 'grade-a';
+            if (grade.startsWith('B')) return 'grade-b';
+            if (grade.startsWith('C')) return 'grade-c';
+            return 'grade-f';
+        }
+
+        // Load my marks
+        async function loadMyMarks() {
+            try {
+                const response = await fetch(`${API_URL}/marks/student/${currentUser.id}`);
+                const data = await response.json();
+                if (data.success) {
+                    const marks = data.marks;
+                    
+                    // Calculate overall average
+                    if (marks.length > 0) {
+                        const totalPercentage = marks.reduce((sum, m) => sum + (m.MARKS_OBTAINED / m.TOTAL_MARKS) * 100, 0);
+                        const average = totalPercentage / marks.length;
+                        document.getElementById('overall-average').textContent = average.toFixed(1) + '%';
+                        document.getElementById('overall-grade').textContent = 'Grade: ' + calculateGrade(average, 100);
+                    } else {
+                        document.getElementById('overall-average').textContent = 'N/A';
+                        document.getElementById('overall-grade').textContent = 'No marks yet';
+                    }
+
+                    // Display marks table
+                    document.getElementById('marks-table').innerHTML = marks.map(m => {
+                        const grade = calculateGrade(m.MARKS_OBTAINED, m.TOTAL_MARKS);
+                        return `
+                            <tr class="border-b border-orange-50">
+                                <td class="py-3 px-4 text-gray-700">${m.COURSE_CODE} - ${m.COURSE_NAME}</td>
+                                <td class="py-3 px-4 text-gray-700 capitalize">${m.EXAM_TYPE}</td>
+                                <td class="py-3 px-4 font-semibold text-orange-600">${m.MARKS_OBTAINED}/${m.TOTAL_MARKS}</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold ${getGradeClass(grade)}">${grade}</span>
+                                </td>
+                                <td class="py-3 px-4 text-gray-500">${m.REMARKS || '-'}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Error loading marks:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        checkAuth();
+        loadMyCourses();
+    </script>
+</body>
+</html>

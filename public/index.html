@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAHEEM - Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * { 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        :root {
+            --golden-orange: #F5A623;
+            --golden-light: #FFD93D;
+            --blue-accent: #4A90D9;
+            --blue-light: #6BB6FF;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFFEF7 0%, #FFF8E7 50%, #FFEFD5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Floating shapes animation */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            25% { transform: translate(20px, -30px) scale(1.1) rotate(90deg); }
+            50% { transform: translate(-10px, 20px) scale(0.9) rotate(180deg); }
+            75% { transform: translate(30px, 10px) scale(1.05) rotate(270deg); }
+        }
+        
+        /* Glass card with warm tones */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(245, 166, 35, 0.2);
+            box-shadow: 
+                0 20px 60px rgba(245, 166, 35, 0.15),
+                0 8px 25px rgba(74, 144, 217, 0.1);
+            animation: cardEntry 0.8s ease-out;
+        }
+        
+        @keyframes cardEntry {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        /* Input fields */
+        .input-field {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(245, 166, 35, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-field:hover {
+            border-color: rgba(245, 166, 35, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .input-field:focus {
+            background: rgba(255, 255, 255, 1);
+            border-color: var(--blue-accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* Primary button with golden gradient */
+        .btn-primary {
+            background: linear-gradient(135deg, #F5A623 0%, #FFD93D 50%, #F5A623 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(245, 166, 35, 0.4);
+            background-position: 100% 0;
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        /* Logo animation */
+        .logo-container {
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Icon bounce */
+        .icon-bounce {
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Alert animations */
+        .alert-enter {
+            animation: alertSlide 0.4s ease-out;
+        }
+        
+        @keyframes alertSlide {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-20px) scale(0.95); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        /* Demo credentials card */
+        .demo-card {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.08), rgba(74, 144, 217, 0.05));
+            border: 1px dashed rgba(245, 166, 35, 0.4);
+            animation: demoPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes demoPulse {
+            0%, 100% { border-color: rgba(245, 166, 35, 0.4); }
+            50% { border-color: rgba(245, 166, 35, 0.7); }
+        }
+        
+        /* Footer text */
+        .footer-text {
+            background: linear-gradient(90deg, #F5A623, #4A90D9, #F5A623);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 3s linear infinite;
+        }
+        
+        @keyframes textShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        /* Select dropdown styling */
+        select option {
+            background: white;
+            color: #333;
+        }
+        
+        /* Input icon animation */
+        .input-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus + .input-icon,
+        .input-field:focus ~ .input-icon {
+            color: var(--blue-accent);
+            transform: scale(1.1);
+        }
+        
+        /* Particle effect */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--golden-orange);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 8s infinite ease-in-out;
+        }
+        
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) translateX(0); 
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-100px) translateX(50px); 
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Background shapes -->
+    <div class="floating-shape w-96 h-96 bg-gradient-to-br from-yellow-300 to-orange-300 top-[-100px] left-[-100px]"></div>
+    <div class="floating-shape w-80 h-80 bg-gradient-to-br from-blue-300 to-cyan-200 bottom-[-50px] right-[-50px]" style="animation-delay: -5s;"></div>
+    <div class="floating-shape w-64 h-64 bg-gradient-to-br from-orange-200 to-yellow-200 top-1/2 left-1/3" style="animation-delay: -10s;"></div>
+    
+    <!-- Particles -->
+    <div class="particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="top: 60%; left: 15%; animation-delay: -2s;"></div>
+    <div class="particle" style="top: 30%; right: 10%; animation-delay: -4s;"></div>
+    <div class="particle" style="top: 70%; right: 20%; animation-delay: -6s;"></div>
+
+    <!-- Login Card -->
+    <div class="glass-card rounded-3xl p-8 w-full max-w-md relative z-10">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="logo-container w-24 h-24 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-yellow-400 via-orange-400 to-yellow-500 flex items-center justify-center shadow-lg">
+                <i class="fas fa-university text-4xl text-white icon-bounce"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800 mb-1">FAHEEM</h1>
+            <p class="text-orange-500 font-medium">Student Management System</p>
+            <div class="mt-2 text-xs text-gray-400">
+                <i class="fas fa-code mr-1"></i>Made By Muhammad Subhan
+            </div>
+        </div>
+
+        <!-- Alert -->
+        <div id="alert" class="hidden mb-4 p-4 rounded-xl text-sm"></div>
+
+        <!-- Form -->
+        <form id="loginForm" class="space-y-5">
+            <div class="group">
+                <label class="block text-gray-600 text-sm font-medium mb-2">
+                    <i class="fas fa-user-circle mr-1 text-orange-400"></i>Username
+                </label>
+                <div class="relative">
+                    <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 input-icon"></i>
+                    <input type="text" id="username" class="input-field w-full pl-12 pr-4 py-3.5 rounded-xl text-gray-700" placeholder="Enter your username" required>
+                </div>
+            </div>
+
+            <div class="group">
+                <label class="block text-gray-600 text-sm font-medium mb-2">
+                    <i class="fas fa-lock mr-1 text-orange-400"></i>Password
+                </label>
+                <div class="relative">
+                    <i class="fas fa-key absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 input-icon"></i>
+                    <input type="password" id="password" class="input-field w-full pl-12 pr-4 py-3.5 rounded-xl text-gray-700" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            <div class="group">
+                <label class="block text-gray-600 text-sm font-medium mb-2">
+                    <i class="fas fa-id-badge mr-1 text-orange-400"></i>Role
+                </label>
+                <div class="relative">
+                    <i class="fas fa-user-tag absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 input-icon"></i>
+                    <select id="role" class="input-field w-full pl-12 pr-4 py-3.5 rounded-xl text-gray-700 appearance-none cursor-pointer">
+                        <option value="admin">Administrator</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                    </select>
+                    <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-orange-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-semibold text-lg shadow-lg">
+                <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-6 text-center">
+            <p class="text-gray-500 text-sm">
+                <i class="fas fa-shield-alt mr-1 text-green-500"></i>
+                Secure login with encryption
+            </p>
+        </div>
+
+        <!-- Demo credentials -->
+        <div class="demo-card mt-6 p-4 rounded-xl">
+            <p class="text-orange-600 text-xs mb-2 font-medium">
+                <i class="fas fa-info-circle mr-1"></i>Demo Credentials:
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs text-gray-600">
+                <div class="bg-white/50 p-2 rounded-lg text-center">admin / admin123</div>
+                <div class="bg-white/50 p-2 rounded-lg text-center">faheem / faheem123</div>
+                <div class="bg-white/50 p-2 rounded-lg text-center">prof_ahmed / ahmed123</div>
+                <div class="bg-white/50 p-2 rounded-lg text-center">sara / sara123</div>
+            </div>
+        </div>
+        
+        <!-- Made by footer -->
+        <div class="mt-6 text-center">
+            <p class="footer-text text-sm font-medium">
+                <i class="fas fa-heart mr-1 text-red-400"></i>Crafted with passion by Muhammad Subhan
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, role })
+                });
+
+                const data = await response.json();
+                const alert = document.getElementById('alert');
+
+                if (data.success) {
+                    // Store user data
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Show success
+                    alert.className = 'alert-enter mb-4 p-4 rounded-xl text-sm bg-green-100 border-2 border-green-300 text-green-700';
+                    alert.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Login successful! Redirecting...';
+                    alert.classList.remove('hidden');
+
+                    // Redirect based on role
+                    setTimeout(() => {
+                        if (role === 'admin') window.location.href = 'admin.html';
+                        else if (role === 'teacher') window.location.href = 'teacher.html';
+                        else window.location.href = 'student.html';
+                    }, 1000);
+                } else {
+                    alert.className = 'alert-enter mb-4 p-4 rounded-xl text-sm bg-red-100 border-2 border-red-300 text-red-700';
+                    alert.innerHTML = `<i class="fas fa-exclamation-circle mr-2"></i>${data.message}`;
+                    alert.classList.remove('hidden');
+                }
+            } catch (error) {
+                const alert = document.getElementById('alert');
+                alert.className = 'alert-enter mb-4 p-4 rounded-xl text-sm bg-red-100 border-2 border-red-300 text-red-700';
+                alert.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>Server connection failed. Is the server running?';
+                alert.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

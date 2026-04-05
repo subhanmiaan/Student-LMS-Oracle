@@ -1,0 +1,25 @@
+{
+  "name": "faheem-student-management-system",
+  "version": "1.0.0",
+  "description": "Student Management System with Oracle Database 19c, Node.js, and Express",
+  "main": "2_server.js",
+  "scripts": {
+    "start": "node 2_server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "student-management",
+    "oracle",
+    "nodejs",
+    "express",
+    "education"
+  ],
+  "author": "Faheem Ahmed",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "oracledb": "^6.0.0"
+  }
+}
